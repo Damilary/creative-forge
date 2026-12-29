@@ -1,0 +1,23 @@
+name: Hygiene Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  markdown-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required governance files exist
+        run: |
+          for f in README.md LICENSE NOTICE SECURITY.md CONTRIBUTING.md CODE_OF_CONDUCT.md AGENTS.md protocol/CFP_V1_1_MASTER_SYSTEM.md; do
+            test -f "$f" || { echo "Missing $f"; exit 1; }
+          done
+      - name: Check for accidental secrets or local paths
+        run: |
+          if grep -rnE "C:\\\\Users|/Users/|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}" . --exclude-dir=.git; then
+            echo "Potential local path or secret found."
+            exit 1
+          fi
