@@ -5,9 +5,8 @@ This repository contains the sanitized, reusable public edition of the Creative
 Forge Protocol (CFP v1.1), originally architected for multi-market digital and
 social media operations across Nigeria, the United Kingdom, and Ghana.
 
-Specific client names, team member names, account handles, internal links, and
-operational logs have been replaced with bracketed placeholders so teams can
-adapt the protocol safely.
+Public materials use placeholders for private identifiers. The executable
+toolkit includes fictional example inputs for testing and documentation.
 
 Preserve this attribution notice in derivative distributions in accordance with
 Section 4(d) of the Apache License, Version 2.0.

@@ -1,0 +1,88 @@
+{
+  "start_date": "2026-10-05",
+  "end_date": "2026-10-11",
+  "markets": {
+    "NG": {
+      "daily_cap": 2,
+      "weekly_cap": 4,
+      "windows": [
+        {
+          "days": [
+            "mon",
+            "wed",
+            "fri"
+          ],
+          "start": "18:00",
+          "end": "20:00",
+          "interval_minutes": 60
+        }
+      ],
+      "special_slots": [
+        {
+          "date": "2026-10-09",
+          "kind": "cultural",
+          "mode": "reserve",
+          "time": "19:30",
+          "label": "Fictional skills workshop"
+        }
+      ]
+    },
+    "UK": {
+      "daily_cap": 2,
+      "weekly_cap": 4,
+      "windows": [
+        {
+          "days": [
+            "mon",
+            "wed",
+            "fri"
+          ],
+          "start": "17:00",
+          "end": "19:00",
+          "interval_minutes": 60
+        }
+      ]
+    },
+    "GH": {
+      "daily_cap": 2,
+      "weekly_cap": 4,
+      "windows": [
+        {
+          "days": [
+            "mon",
+            "wed",
+            "fri"
+          ],
+          "start": "16:00",
+          "end": "18:00",
+          "interval_minutes": 60
+        }
+      ],
+      "special_slots": [
+        {
+          "date": "2026-10-07",
+          "kind": "holiday",
+          "mode": "block",
+          "label": "Fictional editorial pause"
+        }
+      ]
+    },
+    "CA": {
+      "daily_cap": 2,
+      "weekly_cap": 4,
+      "windows": [
+        {
+          "days": [
+            "mon",
+            "wed",
+            "fri"
+          ],
+          "start": "12:00",
+          "end": "14:00",
+          "interval_minutes": 60
+        }
+      ],
+      "time_zone": "America/Toronto"
+    }
+  }
+}

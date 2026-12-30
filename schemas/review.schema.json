@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CFP review input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "week_start",
+    "posts"
+  ],
+  "properties": {
+    "week_start": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
+    },
+    "posts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "cta_angle",
+          "hook_style",
+          "metrics"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          },
+          "cta_angle": {
+            "enum": [
+              "access",
+              "continuity",
+              "depth",
+              "proof",
+              "belonging"
+            ]
+          },
+          "hook_style": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "\\S"
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "impressions",
+              "saves",
+              "clicks",
+              "dms",
+              "comments",
+              "subscriptions"
+            ],
+            "properties": {
+              "impressions": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999
+              },
+              "saves": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999
+              },
+              "clicks": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999
+              },
+              "dms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999
+              },
+              "comments": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999
+              },
+              "subscriptions": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999
+              }
+            }
+          },
+          "why_it_worked": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    },
+    "next_test": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "\\S"
+    }
+  }
+}

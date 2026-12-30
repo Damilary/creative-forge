@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "id": "ng-launch",
+      "hook_score": 4,
+      "clarity": {
+        "one_idea": true,
+        "one_angle": true,
+        "readable": true
+      },
+      "cta": {
+        "text": "SUBSCRIBE! Get the next fictional workshop exercise.",
+        "reason_to_subscribe": true,
+        "competing_cta": false
+      }
+    },
+    {
+      "id": "uk-launch",
+      "hook_score": 3,
+      "clarity": {
+        "one_idea": true,
+        "one_angle": true,
+        "readable": true
+      },
+      "cta": {
+        "text": "SUBSCRIBE! Get the next fictional workshop exercise.",
+        "reason_to_subscribe": true,
+        "competing_cta": false
+      }
+    },
+    {
+      "id": "gh-launch",
+      "hook_score": 5,
+      "clarity": {
+        "one_idea": true,
+        "one_angle": true,
+        "readable": true
+      },
+      "cta": {
+        "text": "SUBSCRIBE! Get the next fictional workshop exercise.",
+        "reason_to_subscribe": true,
+        "competing_cta": false
+      }
+    }
+  ]
+}

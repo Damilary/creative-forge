@@ -2,10 +2,18 @@
 
 ## Supported version
 
-Only the latest commit on `main` is maintained.
+The current v1.1 line on `main` receives fixes. The CLI reads local JSON and
+writes reports to standard output; it does not upload files or publish content.
+Keep real content plans, performance exports, and contact data outside Git.
 
 ## Reporting
 
-Do not open a public issue containing credentials, private client records, team contact information, internal URLs, or exploit details. Use GitHub private vulnerability reporting for this repository.
+Use the repository's private vulnerability reporting option under **Security**
+if it is enabled. If unavailable, ask a maintainer for a private reporting
+channel without disclosing issue details in public. Send a sanitized example,
+affected version, impact, and steps to verify. Do not include credentials or
+client data.
 
-If you accidentally commit real logins, API keys, phone numbers, email addresses, or private brand drafts in a fork or pull request, rotate exposed credentials immediately and scrub the commit history.
+If you suspect a credential was exposed, revoke or rotate it promptly and notify
+its owner privately. Coordinate any repository history remediation with the
+maintainer; removing a file in a later commit does not erase prior copies.

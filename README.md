@@ -8,6 +8,53 @@ While running digital and social operations across 4 brands and up to 16 active 
 
 I built Creative Forge Protocol (CFP v1.1) to fix that operationally. It separates **production** from **publishing** with a carry-over rule, enforces a non-negotiable 3-gate daily quality floor before any asset ships, balances weekly themes using measurable content buckets, and turns daily social execution into a structured specification that both human teams and AI agents can follow reliably.
 
+## Quickstart
+
+Install from a checkout with Python 3.11 or newer. Installation resolves package
+and time-zone dependencies; the CLI itself works offline and never publishes.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+cfp --help
+```
+
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` instead of
+`source`. `python -m cfp` is equivalent to `cfp` after installation.
+
+## CLI workflow
+
+```bash
+cfp buckets examples/fictional-launch/buckets.json --json
+cfp quality examples/fictional-launch/quality.json
+cfp review examples/fictional-launch/review.json > weekly-review.md
+cfp cadence examples/fictional-launch/cadence.json --json
+cfp validate cadence examples/fictional-launch/cadence.json
+```
+
+Every command has its own `--help`. `--json` writes JSON to standard output,
+including structured input errors. Exit codes: **0** success, **1** valid input
+that fails bucket or quality policy, **2** invalid input or command usage.
+`validate` checks structure and semantic validity without enforcing pass/fail
+policy. Inputs are UTF-8 JSON; see the [four schemas](schemas/) and the
+[worked launch pack](examples/fictional-launch/README.md) for field definitions,
+edge cases, and reproducible sample results.
+
+```mermaid
+flowchart LR
+    A[Weekly counts and daily assessments] --> B[Validate local JSON]
+    C[Conversion signals and market settings] --> B
+    B --> D[Bucket distribution and quality reports]
+    B --> E[Conversion review and draft cadence]
+    D --> F[Human editorial and publishing review]
+    E --> F
+```
+
+The quality checker enforces **recorded human assessments** and checks for the
+configured CTA phrase. It does not infer editorial clarity, read analytics,
+check live holiday calendars, or grant permission to ship content.
+
 ## What is inside
 
 - **`protocol/CFP_V1_1_MASTER_SYSTEM.md`** - Single-file consolidated edition of CFP v1.1 designed to load cleanly into AI project contexts.
@@ -30,7 +77,7 @@ I built Creative Forge Protocol (CFP v1.1) to fix that operationally. It separat
 | Layer | Rule |
 |---|---|
 | Daily Quality Floor | Every post passes **Hook Strength (≥3/5)**, **Clarity (1 idea, 1 angle)**, and **CTA Clarity (single conversion CTA, no competing asks)**. Fail any one and it does not ship. |
-| Weekly Content Buckets | Skill / Career **30%**, Opportunities **25%**, Community / Proof **20%**, Mindset **15%**, Brand / Subscription **10%**. Exceed ±10% in a week and next week corrects it. |
+| Weekly Content Buckets | Skill / Career **30%**, Opportunities **25%**, Community / Proof **20%**, Mindset **15%**, Brand / Subscription **10%**. Exceed ±10% relative to a bucket target and correct it the following week. |
 | Conversion Playbook | Rotate 1 of 5 CTA angles (Access, Continuity, Depth, Proof, Belonging) with 1 mandatory open loop so feed content earns the subscription instead of closing the loop. |
 | Daily Production Mix | 18 pieces/day across 3 brands and 3 creatives (6 pieces per brand, 6 per creative: 4 Reels, 1 Carousel, 1 Static). Carry-over is a publishing decision, never a calendar excuse. |
 | Weekly Learning Loop | 15-minute review answering 4 questions. Apply **one rule tweak or test per week**. No heavy dashboards, just signals. |

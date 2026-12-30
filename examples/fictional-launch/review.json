@@ -1,0 +1,48 @@
+{
+  "week_start": "2026-10-05",
+  "posts": [
+    {
+      "id": "ng-launch",
+      "cta_angle": "access",
+      "hook_style": "Question",
+      "why_it_worked": "A practical exercise gave readers a clear next step.",
+      "metrics": {
+        "impressions": 500,
+        "saves": 12,
+        "clicks": 24,
+        "dms": 2,
+        "comments": 4,
+        "subscriptions": 6
+      }
+    },
+    {
+      "id": "uk-launch",
+      "cta_angle": "depth",
+      "hook_style": "Specific outcome",
+      "why_it_worked": "A concrete outcome made the post easy to evaluate.",
+      "metrics": {
+        "impressions": 400,
+        "saves": 8,
+        "clicks": 12,
+        "dms": 1,
+        "comments": 3,
+        "subscriptions": 3
+      }
+    },
+    {
+      "id": "gh-launch",
+      "cta_angle": "belonging",
+      "hook_style": "Mini case study",
+      "why_it_worked": "The community example invited readers to participate.",
+      "metrics": {
+        "impressions": 300,
+        "saves": 9,
+        "clicks": 14,
+        "dms": 3,
+        "comments": 6,
+        "subscriptions": 4
+      }
+    }
+  ],
+  "next_test": "Compare question hooks with outcome hooks using the same CTA."
+}

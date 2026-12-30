@@ -36,4 +36,6 @@ Every post must pass **all three checks** before approval.
 | Mindset | 15% | Emotional resonance |
 | Brand / Subscription | 10% | Direct conversion |
 
-**Correction Rule:** If a bucket exceeds ±10% in a week, the next week corrects it.
+**Correction Rule:** If a bucket drifts by more than 10% relative to its target
+share in a week, the next week corrects it. For example, 27% through 33% is
+within tolerance for a 30% target.

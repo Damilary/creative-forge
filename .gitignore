@@ -35,3 +35,8 @@ dist/
 build/
 desktop.ini
 .DS_Store
+
+# Local Python tooling and review output
+.venv/
+*.egg-info/
+weekly-review.md

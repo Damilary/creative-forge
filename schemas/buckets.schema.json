@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CFP buckets input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "counts"
+  ],
+  "properties": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill_career",
+        "opportunities",
+        "community_proof",
+        "mindset",
+        "brand_subscription"
+      ],
+      "properties": {
+        "skill_career": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        "opportunities": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        "community_proof": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        "mindset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        "brand_subscription": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999
+        }
+      }
+    }
+  }
+}

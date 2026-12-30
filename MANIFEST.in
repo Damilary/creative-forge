@@ -1,0 +1,10 @@
+include CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md
+include AGENTS.md CLAUDE.md GEMINI.md
+recursive-include agent-spec *.md
+recursive-include examples *.md *.json
+recursive-include playbooks *.md
+recursive-include protocol *.md
+recursive-include regions *.md
+recursive-include sops *.md
+recursive-include tests *.py
+recursive-include tools *.py

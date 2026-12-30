@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CFP quality input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "hook_score",
+          "clarity",
+          "cta"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          },
+          "hook_score": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "clarity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "one_idea",
+              "one_angle",
+              "readable"
+            ],
+            "properties": {
+              "one_idea": {
+                "type": "boolean"
+              },
+              "one_angle": {
+                "type": "boolean"
+              },
+              "readable": {
+                "type": "boolean"
+              }
+            }
+          },
+          "cta": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "reason_to_subscribe",
+              "competing_cta"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000,
+                "pattern": "\\S"
+              },
+              "reason_to_subscribe": {
+                "type": "boolean"
+              },
+              "competing_cta": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 10000
+    },
+    "primary_cta": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "\\S"
+    }
+  }
+}
