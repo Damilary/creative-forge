@@ -1,8 +1,8 @@
 # CFP v1.1 - MASTER SYSTEM FILE (Single-File Edition)
 
 Attribution: Creative Forge Protocol (CFP v1.1)
-Built under Damilary Cre8tive Concept
-Creator: Abdulrahmon Damilare Jimoh
+Built under [Veloce Creative](https://github.com/veloce-creative)
+Creator: Abdulrahman Damilare Jimoh
 
 This document consolidates Creative Forge Protocol (CFP) v1.1 into a single file suitable for AI project contexts while preserving all operational rules, frameworks, and agent specs. Replace bracketed placeholders (`[ORG_NAME]`, `[BRAND_NG]`, `[BRAND_UK]`, `[BRAND_GH]`, `[CREATIVE_1]`, `[CREATIVE_2]`, `[CREATIVE_3]`, `[PRIMARY_CTA]`, `[SUBSCRIPTION_URL]`) with your approved brand values before production use.
 
@@ -271,6 +271,6 @@ Overrides personal creative preference, ad-hoc format decisions, and unapproved 
 ---
 
 ## 8) CREATOR TRAIL & ATTRIBUTION
-- Authored and architected under **Damilary Cre8tive Concept**.
-- Creator: **Abdulrahmon Damilare Jimoh**.
+- Authored and architected under **[Veloce Creative](https://github.com/veloce-creative)**.
+- Creator: **Abdulrahman Damilare Jimoh**.
 - Preserve attribution in derivative documents and exports under Apache-2.0 `NOTICE` rules.

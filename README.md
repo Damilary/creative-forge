@@ -54,4 +54,4 @@ Licensed under the [Apache License 2.0](LICENSE). Attribution details are preser
 
 ## Author
 
-Architected by **Abdulrahmon Damilare Jimoh** under **Damilary Cre8tive Concept**.
+Architected by **Abdulrahman Damilare Jimoh** under **[Veloce Creative](https://github.com/veloce-creative)**.
