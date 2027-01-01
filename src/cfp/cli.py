@@ -20,8 +20,8 @@ DESCRIPTIONS = {"buckets": "Check the weekly content mix against the relative dr
 
 
 ANSI_CSI = re.compile(r"(?:\x1b\[|\x9b)[0-?]*[ -/]*[@-~]")
-ANSI_OSC = re.compile(r"(?:\x1b\]|\x9d).*?(?:\x07|\x1b\\\\|\x9c|$)", re.DOTALL)
-ANSI_CONTROL_STRING = re.compile(r"(?:\x1b[P^_X]|[\x90\x98\x9e\x9f]).*?(?:\x1b\\\\|\x9c|$)", re.DOTALL)
+ANSI_OSC = re.compile(r"(?:\x1b\]|\x9d).*?(?:\x07|\x1b\\|\x9c|$)", re.DOTALL)
+ANSI_CONTROL_STRING = re.compile(r"(?:\x1b[P^_X]|[\x90\x98\x9e\x9f]).*?(?:\x1b\\|\x9c|$)", re.DOTALL)
 ANSI_ESCAPE = re.compile(r"\x1b[ -/]*[0-~]")
 CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 BIDI_CONTROLS = re.compile(r"[\u202a-\u202e\u2066-\u2069\u200e\u200f\u061c]")

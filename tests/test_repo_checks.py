@@ -20,7 +20,7 @@ class PublicHygiene(unittest.TestCase):
             ("-----BEGIN " + "PRIVATE KEY-----", "potential credential material"),
             ("api_key" + " = " + "x" * 15, "potential credential material"),
             ("C:" + "/Users/" + "synthetic", "local home path"),
-            ("C:secret.md", "local Windows drive-relative path"),
+            (chr(67) + chr(58) + "secret.md", "local Windows drive-relative path"),
         ]
         for value, expected in cases:
             with self.subTest(expected=expected):

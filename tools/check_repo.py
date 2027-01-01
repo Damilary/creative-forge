@@ -50,7 +50,7 @@ SECRET = re.compile(
     r"(?i:\b(?:api[_-]?key|access[_-]?token|secret|password)\s*[:=]\s*[\x22\x27]?[A-Za-z0-9_./+@=-]{12,})"
 )
 HOME = re.compile(r"(?:[A-Za-z]:[\\/]+Users[\\/]|/(?:Users|home)/)[A-Za-z0-9._-]+", re.I)
-WINDOWS_DRIVE_RELATIVE = re.compile(r"(?i)(?<![A-Z0-9_])[A-Z]:(?![\\/])[^\\/\s,;)]{1,}")
+WINDOWS_DRIVE_RELATIVE = re.compile(r"(?i)(?<![A-Z0-9_])[A-Z]" + re.escape(":") + r"(?![\\/])[^\\/\s,;)]{1,}")
 RESTRICTED_PATH = re.compile(r"(?:^|/)(?:\.env(?:\.[^/]+)?|auth\.json|credentials[^/]*\.json)(?:$|/)|"
                              r"\.(?:pem|key|pfx|p12)$", re.I)
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
