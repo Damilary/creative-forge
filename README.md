@@ -17,6 +17,7 @@ and time-zone dependencies; the CLI itself works offline and never publishes.
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install .
+cfp --version
 cfp --help
 ```
 
@@ -79,8 +80,15 @@ check live holiday calendars, or grant permission to ship content.
 | Daily Quality Floor | Every post passes **Hook Strength (≥3/5)**, **Clarity (1 idea, 1 angle)**, and **CTA Clarity (single conversion CTA, no competing asks)**. Fail any one and it does not ship. |
 | Weekly Content Buckets | Skill / Career **30%**, Opportunities **25%**, Community / Proof **20%**, Mindset **15%**, Brand / Subscription **10%**. Exceed ±10% relative to a bucket target and correct it the following week. |
 | Conversion Playbook | Rotate 1 of 5 CTA angles (Access, Continuity, Depth, Proof, Belonging) with 1 mandatory open loop so feed content earns the subscription instead of closing the loop. |
-| Daily Production Mix | 18 pieces/day across 3 brands and 3 creatives (6 pieces per brand, 6 per creative: 4 Reels, 1 Carousel, 1 Static). Carry-over is a publishing decision, never a calendar excuse. |
+| Daily Production Mix | 18 unique source assets/day: 10 Reels, 5 Carousels, 3 Statics. These expand into 20 platform placements through the documented C01 and S01 reuse. Each creative produces 6 assets using a rotated 4/1/1 and 3/2/1 format split. Carry-over is a publishing decision, never a calendar excuse. |
 | Weekly Learning Loop | 15-minute review answering 4 questions. Apply **one rule tweak or test per week**. No heavy dashboards, just signals. |
+
+Daily source set: 18 unique assets (10 Reels, 5 Carousels, 3 Statics) expands to 20 placements (10 Reels, 6 Carousels, 4 Statics): Instagram 6, Facebook 6, TikTok 5, X 3. C01 is reused as an X carousel thread, and S01 is adapted as an X 9:16 static. No other source asset is reused.
+
+Use the source asset IDs and exact platform mapping in
+[Platform x Format Distribution](playbooks/PLATFORM_FORMAT_DISTRIBUTION.md).
+The 4-Reel allocation rotates between creatives each week; the other two
+creatives receive 3 Reels, 2 Carousels, and 1 Static each.
 
 ## Adapting it for your brand
 
