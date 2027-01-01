@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from datetime import date, datetime, time, timedelta, timezone
+from typing import TypedDict
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .inputs import InputError
@@ -9,6 +10,13 @@ from .inputs import InputError
 PRESETS = {"NG": "Africa/Lagos", "UK": "Europe/London", "GH": "Africa/Accra"}
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 UTC = timezone.utc
+
+
+class Slot(TypedDict):
+    local: str
+    utc: str
+    kind: str
+    label: str | None
 
 
 def minute(value):
@@ -78,7 +86,7 @@ def market_plan(market, cfg, days):
 
     daily: Counter[date] = Counter()
     weekly: Counter[tuple[int, int]] = Counter()
-    slots: list[dict[str, str | None]] = []
+    slots: list[Slot] = []
     # Reserve special events first, then fill each market in chronological order.
     candidates.sort(key=lambda row: (row[2] is None, row[0][1]))
     for (local, utc), day, event in candidates:
