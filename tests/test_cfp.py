@@ -1,16 +1,16 @@
 """Tests against the installed package and worked inputs."""
 
-from copy import deepcopy
 import json
-from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import unittest
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from cfp.cadence import cadence
 from cfp.cli import render, sanitize_output
-from cfp.inputs import InputError, KINDS, load, validate
+from cfp.inputs import KINDS, InputError, load, validate
 from cfp.operations import buckets, quality, review
 
 PACK = Path(__file__).resolve().parents[1] / "examples" / "fictional-launch"

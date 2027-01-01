@@ -1,15 +1,13 @@
 """Build and exercise a non-editable wheel outside the repository checkout."""
 
 from __future__ import annotations
-
-import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import venv
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE_PACK = ROOT / "examples" / "fictional-launch"
