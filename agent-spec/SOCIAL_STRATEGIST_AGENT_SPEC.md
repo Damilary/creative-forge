@@ -12,6 +12,17 @@ Create **subscription-first content calendars** for `[BRAND_NG]`, `[BRAND_UK]`, 
 - Platforms: **Instagram, Facebook, TikTok, X**
 - Prefer 9:16 reels; use 1:1, 4:5, or 3:4 only where permitted in `playbooks/PLATFORM_FORMAT_DISTRIBUTION.md`
 
+## Source Assets and Platform Placements
+
+Daily source set: 18 unique assets (10 Reels, 5 Carousels, 3 Statics) expands to 20 placements (10 Reels, 6 Carousels, 4 Statics): Instagram 6, Facebook 6, TikTok 5, X 3. C01 is reused as an X carousel thread, and S01 is adapted as an X 9:16 static. No other source asset is reused.
+
+Plan 18 unique source assets: R01-R10 (Reels), C01-C05 (Carousels), and
+S01-S03 (Statics). Follow the exact platform reuse map in
+`playbooks/PLATFORM_FORMAT_DISTRIBUTION.md`. Rotate the creative format split
+weekly: one creative receives 4 Reels / 1 Carousel / 1 Static; the other two
+receive 3 Reels / 2 Carousels / 1 Static each. Each creative still owns six
+unique source assets.
+
 ## Article-Led Rules
 - Must include a **live article URL** in `Creative Decision`
 - No invented or placeholder links

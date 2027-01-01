@@ -90,7 +90,7 @@ def review(data):
     def ratio(numerator, denominator):
         return round(100 * totals[numerator] / totals[denominator], 4) if totals[denominator] else None
 
-    return {"week_start": data["week_start"], "duration_minutes": 15, "agenda": AGENDA,
+    return {"week_start": data["week_start"], "duration_minutes": 15, "agenda": [dict(item) for item in AGENDA],
             "posts_reviewed": len(data["posts"]), "totals": totals,
             "rates_pct": {"clicks_per_impression": ratio("clicks", "impressions"),
                           "subscriptions_per_click": ratio("subscriptions", "clicks")},

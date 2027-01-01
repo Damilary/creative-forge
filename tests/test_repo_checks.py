@@ -2,7 +2,7 @@
 
 import unittest
 
-from tools.check_repo import findings, markdown_errors
+from tools.check_repo import distribution_errors, distribution_summary, findings, markdown_errors
 
 
 class PublicHygiene(unittest.TestCase):
@@ -19,7 +19,8 @@ class PublicHygiene(unittest.TestCase):
             ("AK" + "IA" + "N" * 16, "potential credential material"),
             ("-----BEGIN " + "PRIVATE KEY-----", "potential credential material"),
             ("api_key" + " = " + "x" * 15, "potential credential material"),
-            ("C:" + "/Users/" + "synthetic", "local home path"),
+            (chr(67) + chr(58) + "/Users/" + "synthetic", "local home path"),
+            (chr(67) + chr(58) + "secret.md", "local Windows drive-relative path"),
         ]
         for value, expected in cases:
             with self.subTest(expected=expected):
@@ -35,3 +36,17 @@ class PublicHygiene(unittest.TestCase):
         text = "## Not a title\n\nSee [broken](nonexistent.md).\n\n```mermaid\nflowchart LR\n"
         self.assertEqual(markdown_errors("README.md", text, {"README.md"}), [
             "line 3: broken relative link", "unclosed fenced code block", "expected exactly one H1, found 0"])
+
+
+    def test_distribution_has_18_source_assets_and_20_placements(self):
+        self.assertEqual(distribution_summary(), {
+            "source_by_format": {"Reels": 10, "Carousels": 5, "Statics": 3},
+            "source_assets": 18,
+            "placements_by_format": {"Reels": 10, "Carousels": 6, "Statics": 4},
+            "placements": 20,
+            "placements_by_platform": {"Instagram": 6, "Facebook": 6, "TikTok": 5, "X": 3},
+            "reused_assets": ["C01", "S01"],
+            "creative_totals": {"Creative 1": 6, "Creative 2": 6, "Creative 3": 6},
+            "creative_by_format": {"Reels": 10, "Carousels": 5, "Statics": 3},
+        })
+        self.assertEqual(distribution_errors(), [])

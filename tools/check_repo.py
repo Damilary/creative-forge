@@ -1,12 +1,13 @@
 """Fail closed on unsafe tracked files, broken docs, and invalid example packs."""
 
 import os
-from pathlib import Path
 import re
 import stat
 import subprocess
 import sys
+import tomllib
 import unicodedata
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from cfp.inputs import KINDS
@@ -19,6 +20,24 @@ REQUIRED = {"README.md", "LICENSE", "NOTICE", "SECURITY.md", "CONTRIBUTING.md",
 AUTHOR = "Abdulrahman Damilare Jimoh"
 BRAND_URL = "https://github.com/veloce-creative"
 BRAND = f"[Veloce Creative]({BRAND_URL})"
+DISTRIBUTION_SUMMARY = "Daily source set: 18 unique assets (10 Reels, 5 Carousels, 3 Statics) expands to 20 placements (10 Reels, 6 Carousels, 4 Statics): Instagram 6, Facebook 6, TikTok 5, X 3. C01 is reused as an X carousel thread, and S01 is adapted as an X 9:16 static. No other source asset is reused."
+DISTRIBUTION_FILES = (
+    "playbooks/PLATFORM_FORMAT_DISTRIBUTION.md",
+    "protocol/CFP_V1_1_MASTER_SYSTEM.md",
+    "agent-spec/SOCIAL_STRATEGIST_AGENT_SPEC.md",
+    "sops/DAILY_WORKFLOW.md",
+)
+DISTRIBUTION_PLACEMENTS = {
+    "Instagram": {"Reels": ("R01", "R02", "R03"), "Carousels": ("C01", "C02"), "Statics": ("S01",)},
+    "Facebook": {"Reels": ("R04", "R05", "R06"), "Carousels": ("C03", "C04"), "Statics": ("S02",)},
+    "TikTok": {"Reels": ("R07", "R08", "R09", "R10"), "Carousels": ("C05",), "Statics": ()},
+    "X": {"Reels": (), "Carousels": ("C01",), "Statics": ("S01", "S03")},
+}
+CREATIVE_FORMAT_ASSIGNMENTS = {
+    "Creative 1": {"Reels": 4, "Carousels": 1, "Statics": 1},
+    "Creative 2": {"Reels": 3, "Carousels": 2, "Statics": 1},
+    "Creative 3": {"Reels": 3, "Carousels": 2, "Statics": 1},
+}
 BANNED = ("Damilary" + " Cre8tive Concept", "Abdul" + "rahmon")
 EMAIL = re.compile(r"[\w.!#$%&'*+/=?^`{|}~-]+@[\w-]+(?:\.[\w-]+)+", re.UNICODE)
 PHONE = re.compile(r"(?<![\w.%])(?:\+?\d|\(\+?\d)[\d ().\-\t]{5,32}\d(?![\w.%])")
@@ -31,6 +50,7 @@ SECRET = re.compile(
     r"(?i:\b(?:api[_-]?key|access[_-]?token|secret|password)\s*[:=]\s*[\x22\x27]?[A-Za-z0-9_./+@=-]{12,})"
 )
 HOME = re.compile(r"(?:[A-Za-z]:[\\/]+Users[\\/]|/(?:Users|home)/)[A-Za-z0-9._-]+", re.I)
+WINDOWS_DRIVE_RELATIVE = re.compile(r"(?i)(?<![A-Z0-9_])[A-Z]" + re.escape(":") + r"(?![\\/])[^\\/\s,;)]{1,}")
 RESTRICTED_PATH = re.compile(r"(?:^|/)(?:\.env(?:\.[^/]+)?|auth\.json|credentials[^/]*\.json)(?:$|/)|"
                              r"\.(?:pem|key|pfx|p12)$", re.I)
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
@@ -56,6 +76,8 @@ def findings(text):
             break
     if HOME.search(value):
         yield "local home path"
+    if WINDOWS_DRIVE_RELATIVE.search(value):
+        yield "local Windows drive-relative path"
     if SECRET.search(value):
         yield "potential credential material"
 
@@ -63,6 +85,103 @@ def findings(text):
 def tracked_files():
     raw = subprocess.check_output(["git", "ls-files", "-z", "--cached"], cwd=ROOT)
     return sorted(set(os.fsdecode(path) for path in raw.split(b"\0") if path))
+
+
+def distribution_summary():
+    formats = ("Reels", "Carousels", "Statics")
+    all_occurrences = {}
+    placement_counts = {name: 0 for name in formats}
+    unique_assets = {name: set() for name in formats}
+    platform_counts = {}
+    for platform, groups in DISTRIBUTION_PLACEMENTS.items():
+        platform_counts[platform] = sum(len(groups[name]) for name in formats)
+        for name in formats:
+            placement_counts[name] += len(groups[name])
+            unique_assets[name].update(groups[name])
+            for asset_id in groups[name]:
+                all_occurrences.setdefault(asset_id, []).append((platform, name))
+    creative_totals = {
+        creative: sum(groups.values())
+        for creative, groups in CREATIVE_FORMAT_ASSIGNMENTS.items()
+    }
+    creative_formats = {
+        name: sum(groups[name] for groups in CREATIVE_FORMAT_ASSIGNMENTS.values())
+        for name in formats
+    }
+    return {
+        "source_by_format": {name: len(unique_assets[name]) for name in formats},
+        "source_assets": sum(len(values) for values in unique_assets.values()),
+        "placements_by_format": placement_counts,
+        "placements": sum(placement_counts.values()),
+        "placements_by_platform": platform_counts,
+        "reused_assets": sorted(asset for asset, rows in all_occurrences.items() if len(rows) > 1),
+        "creative_totals": creative_totals,
+        "creative_by_format": creative_formats,
+    }
+
+
+def distribution_errors():
+    summary = distribution_summary()
+    errors = []
+    if summary["source_by_format"] != {"Reels": 10, "Carousels": 5, "Statics": 3}:
+        errors.append("source asset map must contain 10 Reels, 5 Carousels, and 3 Statics")
+    if summary["source_assets"] != 18:
+        errors.append("source asset map must contain 18 unique assets")
+    if summary["placements_by_format"] != {"Reels": 10, "Carousels": 6, "Statics": 4}:
+        errors.append("platform map must contain 10 Reel, 6 Carousel, and 4 Static placements")
+    if summary["placements_by_platform"] != {"Instagram": 6, "Facebook": 6, "TikTok": 5, "X": 3}:
+        errors.append("platform map must total 6 Instagram, 6 Facebook, 5 TikTok, and 3 X placements")
+    if summary["placements"] != 20:
+        errors.append("platform map must contain 20 placements")
+    if summary["reused_assets"] != ["C01", "S01"]:
+        errors.append("only C01 and S01 may be reused across platforms")
+    if summary["creative_totals"] != {"Creative 1": 6, "Creative 2": 6, "Creative 3": 6}:
+        errors.append("each creative must own six unique source assets")
+    if summary["creative_by_format"] != {"Reels": 10, "Carousels": 5, "Statics": 3}:
+        errors.append("creative format allocation must reconcile to the 10/5/3 source mix")
+    for name in DISTRIBUTION_FILES:
+        try:
+            content = (ROOT / name).read_text(encoding="utf-8")
+        except OSError:
+            errors.append(f"{name}: missing distribution specification")
+        else:
+            if DISTRIBUTION_SUMMARY not in content:
+                errors.append(f"{name}: missing identical 18-asset/20-placement contract")
+    return errors
+
+
+def package_parity_errors(paths):
+    errors = []
+    try:
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        init_text = (ROOT / "src/cfp/__init__.py").read_text(encoding="utf-8")
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    except (OSError, UnicodeError, tomllib.TOMLDecodeError):
+        return ["package parity: metadata or version source could not be read"]
+    if project.get("project", {}).get("license") != "Apache-2.0":
+        errors.append('pyproject.toml: PEP 639 license must be "Apache-2.0"')
+    schemas = {f"schemas/{kind}.schema.json" for kind in KINDS}
+    missing = sorted(schemas - paths)
+    if missing:
+        errors.append("missing schema files: " + ", ".join(missing))
+    expected = project.get("project", {}).get("version")
+    init_match = re.search(r"(?m)^__version__\s*=\s*['\"]([^'\"]+)['\"]\s*$", init_text)
+    changelog_match = re.search(r"(?m)^##\s+(\d+\.\d+\.\d+)\s+-", changelog)
+    if not init_match or init_match.group(1) != expected:
+        errors.append("src/cfp/__init__.py: __version__ must match pyproject.toml")
+    if not changelog_match or changelog_match.group(1) != expected:
+        errors.append("CHANGELOG.md: first version heading must match pyproject.toml")
+    return errors
+
+
+def mode_errors():
+    result = subprocess.check_output(
+        ["git", "ls-files", "--stage", "--", "tools/check_repo.py"],
+        cwd=ROOT, text=True, encoding="utf-8",
+    )
+    if not result or result.split()[0] != "100755":
+        return ["tools/check_repo.py: tracked Git mode must be 100755"]
+    return []
 
 
 def markdown_errors(name, text, paths):

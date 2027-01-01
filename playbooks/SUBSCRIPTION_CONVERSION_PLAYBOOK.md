@@ -1,4 +1,4 @@
-# Subscription Conversion Playbook (v1.0)
+# Subscription Conversion Playbook (CFP v1.1)
 
 ## Objective
 Turn daily consistency into predictable subscription growth.

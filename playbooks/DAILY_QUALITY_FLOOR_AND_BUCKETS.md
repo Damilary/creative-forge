@@ -1,4 +1,4 @@
-# Daily Quality Floor & Weekly Content Buckets (v1.0)
+# Daily Quality Floor & Weekly Content Buckets (CFP v1.1)
 
 ## Purpose
 Protect output quality at speed while maintaining strategic balance across content types.

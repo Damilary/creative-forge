@@ -1,15 +1,16 @@
 """Tests against the installed package and worked inputs."""
 
-from copy import deepcopy
 import json
-from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import unittest
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from cfp.cadence import cadence
-from cfp.inputs import InputError, KINDS, load, validate
+from cfp.cli import render, sanitize_output
+from cfp.inputs import KINDS, InputError, load, validate
 from cfp.operations import buckets, quality, review
 
 PACK = Path(__file__).resolve().parents[1] / "examples" / "fictional-launch"
@@ -34,6 +35,39 @@ def schedule(start="2026-10-05", end="2026-10-11", market="UK", **overrides):
 def plan(data):
     validate("cadence", data)
     return cadence(data)["markets"][0]
+
+
+class OutputSanitization(unittest.TestCase):
+    def test_ansi_csi_and_osc_sequences_are_removed(self):
+        self.assertEqual(sanitize_output("start\x1b[31mred\x1b[0mend"), "startredend")
+        self.assertEqual(sanitize_output("start\x1b]0;private title\x07end"), "startend")
+        self.assertEqual(sanitize_output("start\x9b31mred\x9b0mend"), "startredend")
+        self.assertEqual(sanitize_output("start\x9d0;title\x9cend"), "startend")
+
+    def test_c0_c1_and_bidi_controls_are_removed(self):
+        self.assertEqual(sanitize_output("one\x00two\x85three"), "one two three")
+        value = "A\u202eB\u2066C\u2069D\u200eE\u200fF\u061cG"
+        self.assertEqual(sanitize_output(value), "ABCDEFG")
+
+    def test_readable_unicode_is_preserved(self):
+        self.assertEqual(sanitize_output("Café 東京 🙂"), "Café 東京 🙂")
+
+    def test_review_and_cadence_render_paths_sanitize_untrusted_labels(self):
+        review_data = example("review")
+        review_data["posts"][0]["hook_style"] = "Hook\x1b[31m style"
+        review_data["posts"][0]["why_it_worked"] = "Evidence\u202e hidden"
+        review_data["next_test"] = "Next\x00test"
+        review_output = render("review", review(review_data))
+        self.assertNotIn("\x1b", review_output)
+        self.assertNotIn("\u202e", review_output)
+        self.assertIn("Hook style", review_output)
+        self.assertIn("Next test", review_output)
+
+        cadence_data = example("cadence")
+        cadence_data["markets"]["NG"]["special_slots"][0]["label"] = "Workshop\x1b]0;title\x07 done"
+        cadence_output = render("cadence", cadence(cadence_data))
+        self.assertNotIn("\x1b", cadence_output)
+        self.assertIn("Workshop done", cadence_output)
 
 
 class Buckets(unittest.TestCase):
@@ -105,6 +139,14 @@ class Quality(unittest.TestCase):
 
 
 class Review(unittest.TestCase):
+    def test_agenda_is_copied_for_each_result(self):
+        first = review(example("review"))
+        first["agenda"][0]["step"] = "Mutated by caller"
+        second = review(example("review"))
+        self.assertEqual(second["agenda"][0]["step"], "Review weekly totals and rates")
+        self.assertIsNot(first["agenda"], second["agenda"])
+        self.assertIsNot(first["agenda"][0], second["agenda"][0])
+
     def test_kpis_rank_and_agenda(self):
         result = review(example("review"))
         self.assertEqual(result["totals"], {"impressions": 1200, "saves": 29, "clicks": 50,

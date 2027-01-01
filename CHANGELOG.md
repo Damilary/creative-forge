@@ -1,6 +1,19 @@
 # Changelog
 
-## 1.1.0 — Executable toolkit
+## 1.1.1 - Audit remediation
+
+### Fixed
+
+- Strip terminal escape sequences, C0/C1 controls, and bidirectional controls from human-readable CLI output.
+- Reconcile the 18-asset production mix with 20 platform placements using explicit source-asset reuse and a rotating creative format allocation.
+- Return independent copies of the weekly review agenda.
+
+### Added
+
+- Add Ruff and mypy CI gates, immutable GitHub Actions v7 pins, and full three-runner isolated wheel verification.
+- Add hygiene parity checks for Windows drive-relative paths, Apache-2.0 PEP 639 metadata, schemas, package version, and changelog version.
+
+## 1.1.0 - Executable toolkit
 
 ### Added
 

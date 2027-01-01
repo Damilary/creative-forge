@@ -245,12 +245,18 @@ Defines the **non-negotiable platform and format constraints** for `[ORG_NAME]` 
 
 **Global Rule:** If a format and aspect-ratio combination is not listed in the table above, **it is not allowed**. No creative discretion overrides this table.
 
-### Daily Format Mix (18 Content Pieces)
-- Reels: **10 (approx. 55%)**
-- Carousels: **5 (approx. 28%)**
-- Statics: **3 (approx. 17%)**
+### Daily Source Asset Mix (18 Unique Assets)
+- Reels: **10**
+- Carousels: **5**
+- Statics: **3**
 
-This mix applies to **produced content**, not just published posts.
+These are unique source assets, not platform placements.
+
+Daily source set: 18 unique assets (10 Reels, 5 Carousels, 3 Statics) expands to 20 placements (10 Reels, 6 Carousels, 4 Statics): Instagram 6, Facebook 6, TikTok 5, X 3. C01 is reused as an X carousel thread, and S01 is adapted as an X 9:16 static. No other source asset is reused.
+
+Use the source asset placement map in
+`playbooks/PLATFORM_FORMAT_DISTRIBUTION.md`. C01 is reused as an X carousel
+thread, and S01 is adapted as an X 9:16 static. No other source asset is reused.
 
 ### Platform-Level Daily Distribution Target
 - Instagram: 3 Reels / 2 Carousels / 1 Static
@@ -259,10 +265,10 @@ This mix applies to **produced content**, not just published posts.
 - X: 1 Carousel Thread / 2 Statics
 
 ### Creative Assignment Rule
-Each creative produces **6 pieces per day**:
-- 4 Reels
-- 1 Carousel
-- 1 Static
+Each creative produces **6 unique source assets per day**. Rotate the format
+allocation weekly: one creative receives 4 Reels, 1 Carousel, and 1 Static;
+the other two receive 3 Reels, 2 Carousels, and 1 Static each. This produces
+the 10/5/3 daily source asset mix. Rotate the 4-Reel assignment weekly.
 
 ### Compliance
 Any content violating these rules fails review automatically, must be revised before approval, and is never published as-is.
