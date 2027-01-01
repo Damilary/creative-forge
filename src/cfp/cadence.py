@@ -37,7 +37,7 @@ def market_plan(market, cfg, days):
         zone = ZoneInfo(zone_key)
     except (ValueError, ZoneInfoNotFoundError) as exc:
         raise InputError(f"market {market}: invalid IANA time zone") from exc
-    windows = defaultdict(set)
+    windows: dict[str, set[int]] = defaultdict(set)
     for index, window in enumerate(cfg["windows"], 1):
         start, end = minute(window["start"]), minute(window["end"])
         if end <= start:
@@ -51,7 +51,7 @@ def market_plan(market, cfg, days):
             raise InputError(f"market {market}: special slot date outside requested range")
         special[day].append(event)
 
-    rejected = Counter()
+    rejected: Counter[str] = Counter()
     candidates = []
     for day in days:
         events = special[day]
@@ -76,7 +76,9 @@ def market_plan(market, cfg, days):
             else:
                 candidates.append((stamp, day, event))
 
-    daily, weekly, slots = Counter(), Counter(), []
+    daily: Counter[date] = Counter()
+    weekly: Counter[tuple[int, int]] = Counter()
+    slots: list[dict[str, str | None]] = []
     # Reserve special events first, then fill each market in chronological order.
     candidates.sort(key=lambda row: (row[2] is None, row[0][1]))
     for (local, utc), day, event in candidates:
