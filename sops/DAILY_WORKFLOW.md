@@ -1,7 +1,7 @@
 # Daily Workflow (3 Creatives, 18 Pieces/Day)
 
 ## Daily Output Target (Mon-Fri)
-- **Total produced:** 18 pieces/day
+- **Total produced:** 18 unique source assets/day (20 platform placements)
 - **Split:** 9 Article-led + 9 Core-led
 - **Per creative:** 6 unique source assets/day (`[CREATIVE_1]`, `[CREATIVE_2]`, `[CREATIVE_3]`)
 
