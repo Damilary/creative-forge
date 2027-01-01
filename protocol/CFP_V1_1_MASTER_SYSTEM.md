@@ -255,8 +255,7 @@ These are unique source assets, not platform placements.
 Daily source set: 18 unique assets (10 Reels, 5 Carousels, 3 Statics) expands to 20 placements (10 Reels, 6 Carousels, 4 Statics): Instagram 6, Facebook 6, TikTok 5, X 3. C01 is reused as an X carousel thread, and S01 is adapted as an X 9:16 static. No other source asset is reused.
 
 Use the source asset placement map in
-`playbooks/PLATFORM_FORMAT_DISTRIBUTION.md`. C01 is reused as an X carousel
-thread, and S01 is adapted as an X 9:16 static. No other source asset is reused.
+`playbooks/PLATFORM_FORMAT_DISTRIBUTION.md`.
 
 ### Platform-Level Daily Distribution Target
 - Instagram: 3 Reels / 2 Carousels / 1 Static
