@@ -1,6 +1,7 @@
 """Build and exercise a non-editable wheel outside the repository checkout."""
 
 from __future__ import annotations
+
 import os
 import shutil
 import subprocess
